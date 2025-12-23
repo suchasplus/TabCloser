@@ -1,0 +1,77 @@
+name: Release Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          
+      - name: Get version
+        id: version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+        
+      - name: Create release directory
+        run: mkdir -p release
+        
+      - name: Copy extension files
+        run: |
+          cp manifest.json release/
+          cp popup.html release/
+          cp popup.css release/
+          cp popup.js release/
+          cp public-suffix-list.js release/
+          cp -r icons release/
+          
+      - name: Remove unnecessary files
+        run: |
+          rm -f release/icons/*.svg
+          
+      - name: Create zip file
+        working-directory: release
+        run: zip -r TabCloser.zip .
+        
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          name: Tab Closer ${{ steps.version.outputs.VERSION }}
+          body: |
+            ## Tab Closer ${{ steps.version.outputs.VERSION }}
+            
+            一个用于 Chrome/Microsoft Edge 的浏览器插件，可以基于域名统计和管理打开的标签页。
+            
+            ### 功能特性
+            - 📊 **域名统计**：自动解析所有标签页的主域名
+            - 🗂️ **分组显示**：按域名分组展示标签页
+            - ✅ **灵活选择**：支持全选、单选、反选标签页
+            - 🚀 **一键关闭**：批量关闭选中的标签页
+            
+            ### 安装方法
+            1. 下载 `TabCloser.zip` 文件
+            2. 解压到任意文件夹
+            3. 在浏览器中打开扩展程序页面
+            4. 开启开发者模式
+            5. 点击"加载已解压的扩展程序"，选择解压后的文件夹
+            
+            ### 更新内容
+            - 使用 Mozilla Public Suffix List 精确提取主域名
+            - 支持复杂的二级域名后缀
+            - 优化界面交互体验
+            
+          files: |
+            release/TabCloser.zip
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,47 @@
+name: Build Extension
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          
+      - name: Create build directory
+        run: mkdir -p build
+        
+      - name: Copy extension files
+        run: |
+          cp manifest.json build/
+          cp popup.html build/
+          cp popup.css build/
+          cp popup.js build/
+          cp public-suffix-list.js build/
+          cp -r icons build/
+          
+      - name: Remove unnecessary files
+        run: |
+          rm -f build/icons/*.svg
+          
+      - name: Create zip file
+        working-directory: build
+        run: zip -r TabCloser.zip .
+        
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TabCloser-extension
+          path: build/TabCloser.zip
+          retention-days: 30

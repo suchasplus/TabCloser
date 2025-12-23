@@ -1,0 +1,27 @@
+{
+  "name": "tab-closer",
+  "version": "1.0.0",
+  "description": "基于域名统计和管理浏览器标签页，支持一键关闭指定域名的所有标签",
+  "scripts": {
+    "build": "npm run clean && npm run package",
+    "clean": "rm -rf dist build",
+    "package": "mkdir -p dist && cp -r manifest.json popup.html popup.css popup.js public-suffix-list.js icons dist/ && rm -f dist/icons/*.svg && cd dist && zip -r TabCloser.zip .",
+    "release": "npm version && git push --follow-tags",
+    "dev": "echo 'Load the extension in Chrome/Edge with developer mode enabled'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/TabCloser.git"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "edge-extension",
+    "tab-management",
+    "domain",
+    "productivity"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {}
+}
