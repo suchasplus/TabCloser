@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Closer",
+  "version": "1.0.0",
+  "description": "基于域名统计和管理浏览器标签页，支持一键关闭指定域名的所有标签",
+  "permissions": ["tabs"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Tab Closer"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

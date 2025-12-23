@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Closer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Tab Closer</h1>
+      <div class="stats">
+        <span id="totalTabs">0</span> 个标签页 | <span id="totalDomains">0</span> 个域名
+      </div>
+    </header>
+    
+    <div class="actions">
+      <button id="selectAll" class="btn btn-secondary">全选</button>
+      <button id="deselectAll" class="btn btn-secondary">取消全选</button>
+      <button id="closeSelected" class="btn btn-danger">关闭选中 (<span id="selectedCount">0</span>)</button>
+    </div>
+
+    <div id="domainList" class="domain-list">
+      <!-- 域名分组将在这里动态生成 -->
+    </div>
+
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <p>没有找到可管理的标签页</p>
+    </div>
+  </div>
+
+  <script src="public-suffix-list.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
